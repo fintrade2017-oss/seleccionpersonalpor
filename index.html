@@ -33,6 +33,7 @@
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/tatiana-bot.css">
     <style>
         body { font-family: 'Inter', sans-serif; }
         .custom-scrollbar::-webkit-scrollbar { width: 6px; }
@@ -1909,6 +1910,9 @@
             }
             if (window.refreshCandUI) refreshCandUI();
             if (window.refreshMatrixUI) refreshMatrixUI();
+            try {
+                window.dispatchEvent(new CustomEvent('takyma:languageChanged', { detail: { lang: lang } }));
+            } catch (e) {}
         }
 
         function updateStaticText() {
@@ -5205,5 +5209,12 @@
         // Load persisted diligence progress
         mxLoadDD();
     </script>
+    <script>
+        window.TATIANA_BOT_CONFIG = {
+            context: 'portal',
+            avatarPath: 'images/guapa.png'
+        };
+    </script>
+    <script src="assets/js/tatiana-bot.js" defer></script>
 </body>
 </html>
