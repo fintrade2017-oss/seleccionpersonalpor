@@ -122,6 +122,15 @@
         .mx-dd-check { accent-color: #f59e0b; width: 16px; height: 16px; cursor: pointer; }
         #mx-dd-progress-bar { transition: width .5s ease-out; }
         @media print { .mx-no-print { display: none !important; } }
+        /* Panama hiring: compact staff buttons on small screens (avoid horizontal overflow) */
+        @media (max-width: 640px) {
+            header .h-20 { height: auto; flex-wrap: wrap; padding-top: .5rem; padding-bottom: .5rem; }
+            .hdr-actions { width: 100%; }
+            .staff-only { padding: 6px 10px !important; font-size: 10px !important; letter-spacing: 0 !important; }
+        }
+        @media (max-width: 480px) {
+            .hdr-actions .staff-only { width: calc(50% - 6px); justify-content: center; }
+        }
 
     </style>
 </head>
@@ -144,7 +153,7 @@
                 </div>
 
                 <!-- Controls & Stats -->
-                <div class="flex items-center gap-3">
+                <div class="hdr-actions flex flex-wrap items-center justify-end gap-3">
                     <!-- New Vacancy Button (STAFF ONLY — hidden by default) -->
                     <button onclick="openCreateModal()" class="staff-only flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white text-xs font-bold tracking-wider uppercase rounded-lg shadow-lg shadow-emerald-500/20 transition-all">
                         <i class="fa-solid fa-plus"></i>
@@ -160,6 +169,12 @@
                     <button onclick="openMatrixView()" class="staff-only flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-amber-700 to-yellow-700 hover:from-amber-600 hover:to-yellow-600 text-white text-xs font-bold tracking-wider uppercase rounded-lg shadow-lg shadow-amber-900/40 transition-all">
                         <i class="fa-solid fa-chess-queen"></i>
                         <span class="es-text inline">Matriz Ejecutiva</span><span class="en-text inline">Executive Matrix</span>
+                    </button>
+
+                    <!-- Contratación Panamá / Panama Hiring (STAFF ONLY — hidden by default) -->
+                    <button onclick="openPanamaHiring()" class="staff-only flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-emerald-700 to-teal-600 hover:from-emerald-600 hover:to-teal-500 text-white text-xs font-bold tracking-wider uppercase rounded-lg shadow-lg shadow-emerald-900/40 transition-all">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        <span class="es-text inline">Contratación Panamá</span><span class="en-text inline">Panama Hiring</span>
                     </button>
 
                     <!-- Sync Cloud Button (STAFF ONLY — hidden by default) -->
@@ -365,6 +380,9 @@
                     </button>
                     <button type="button" id="mx-tab-btn-diligence" onclick="mxSwitchTab('diligence')" class="px-4 py-2.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white flex items-center gap-2 transition-all">
                         <span class="mx-serif text-base font-bold text-gold-400">III.</span> <span class="es-text inline">Due Diligence &amp; Auditoría</span><span class="en-text inline">Due Diligence &amp; Audit</span>
+                    </button>
+                    <button type="button" id="mx-tab-btn-panama" onclick="mxSwitchTab('panama')" class="px-4 py-2.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white flex items-center gap-2 transition-all">
+                        <span class="mx-serif text-base font-bold text-gold-400">IV.</span> <span class="es-text inline">Contratación Panamá</span><span class="en-text inline">Panama Hiring</span>
                     </button>
                     <span class="ml-auto self-center hidden xl:flex items-center gap-2 text-[10px] text-slate-500 pr-2">
                         <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
@@ -602,6 +620,175 @@
 
                     <!-- Audit items grid -->
                     <div id="mx-dd-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </section>
+
+            <!-- ============ VIEW IV: PANAMA HIRING (staff only) ============ -->
+            <section id="mx-view-panama" class="hidden mx-view-panel flex flex-col gap-6">
+
+                <!-- Legal intro banner -->
+                <div class="bg-navy-950/70 border border-gold-500/30 rounded-2xl p-5 shadow-lg">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                                <span class="es-text inline">Contratación posterior a la selección — Normativa laboral de Panamá</span><span class="en-text inline">Post-selection hiring — Panama labour law</span>
+                            </h3>
+                            <p class="text-xs text-slate-300 leading-relaxed mt-1">
+                                <span class="es-text inline">Tras recibir y evaluar las postulaciones a las ofertas de empleo, este módulo adapta la vinculación del candidato seleccionado a la normativa laboral panameña (Código de Trabajo, Caja de Seguro Social, MITRADEL). Si el candidato no vive en Panamá, define la forma de vinculación con la sociedad panameña. Regla salarial de la sociedad: el sueldo se divide en dos — un <strong class="text-gold-300">fijo entre el 30% y el 40%</strong> del importe indicado en la oferta, y el <strong class="text-gold-300">resto en variable</strong> según la producción aportada u otros conceptos que se definirán más adelante. Las cifras son estimaciones orientativas: validar con asesor laboral y fiscal antes de firmar.</span>
+                                <span class="en-text inline">After receiving and evaluating applications, this module adapts the selected candidate's employment to Panamanian labour law (Labour Code, Social Security, MITRADEL). If the candidate does not live in Panama, it defines their link with the Panamanian company. Company salary rule: pay is split in two — a <strong class="text-gold-300">fixed 30%–40%</strong> of the amount stated in the offer, and the <strong class="text-gold-300">remainder variable</strong>, based on delivered production or other concepts to be defined later. Figures are indicative estimates: validate with labour and tax counsel before signing.</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                    <!-- A. Hiring case -->
+                    <div class="bg-navy-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-gold-400 flex items-center gap-2">
+                            <i class="fa-solid fa-folder-open"></i> <span class="es-text inline">A. Caso de contratación</span><span class="en-text inline">A. Hiring case</span>
+                        </h4>
+                        <div>
+                            <label class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">
+                                <span class="es-text inline">Candidato seleccionado (fichas RRHH)</span><span class="en-text inline">Selected candidate (HR records)</span>
+                            </label>
+                            <select id="pm-cand" onchange="pmCandChanged()" class="cv-select w-full px-3 py-2.5 rounded-xl text-xs mt-1"></select>
+                            <input type="text" id="pm-name" class="cf-input mt-2 text-xs hidden" placeholder="Nombre manual (si no hay ficha)">
+                        </div>
+                        <div>
+                            <label class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">
+                                <span class="es-text inline">Vacante / oferta</span><span class="en-text inline">Vacancy / offer</span>
+                            </label>
+                            <select id="pm-role" onchange="pmRoleChanged()" class="cv-select w-full px-3 py-2.5 rounded-xl text-xs mt-1"></select>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">
+                                    <span class="es-text inline">Importe anual total de la oferta (USD)</span><span class="en-text inline">Total annual offer amount (USD)</span>
+                                </label>
+                                <input type="number" id="pm-total" min="0" step="1000" oninput="pmCalc()" class="cf-input mt-1 text-xs">
+                            </div>
+                            <div>
+                                <label class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">
+                                    <span class="es-text inline">Fecha de inicio</span><span class="en-text inline">Start date</span>
+                                </label>
+                                <input type="date" id="pm-start" class="cf-input mt-1 text-xs">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">
+                                <span class="es-text inline">Modalidad contractual (Arts. 77-78, Código de Trabajo)</span><span class="en-text inline">Contract type (Arts. 77-78, Labour Code)</span>
+                            </label>
+                            <select id="pm-contract" onchange="pmCalc()" class="cv-select w-full px-3 py-2.5 rounded-xl text-xs mt-1"></select>
+                        </div>
+                    </div>
+
+                    <!-- B. Residency & linkage -->
+                    <div class="bg-navy-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-gold-400 flex items-center gap-2">
+                            <i class="fa-solid fa-earth-americas"></i> <span class="es-text inline">B. Residencia y régimen de vinculación</span><span class="en-text inline">B. Residency &amp; linkage regime</span>
+                        </h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="doc-row cursor-pointer bg-slate-950/60 border border-slate-800 rounded-lg">
+                                <input type="radio" name="pm-res" id="pm-res-yes" checked onchange="pmResChanged()" class="cf-check mt-0.5">
+                                <span class="text-[11px] text-slate-200 leading-snug flex-1"><span class="es-text inline">Vive en Panamá</span><span class="en-text inline">Lives in Panama</span></span>
+                            </label>
+                            <label class="doc-row cursor-pointer bg-slate-950/60 border border-slate-800 rounded-lg">
+                                <input type="radio" name="pm-res" id="pm-res-no" onchange="pmResChanged()" class="cf-check mt-0.5">
+                                <span class="text-[11px] text-slate-200 leading-snug flex-1"><span class="es-text inline">No vive en Panamá</span><span class="en-text inline">Does not live in Panama</span></span>
+                            </label>
+                        </div>
+                        <div id="pm-country-wrap" class="hidden">
+                            <input type="text" id="pm-country" class="cf-input text-xs" placeholder="País / ciudad de residencia">
+                        </div>
+                        <div>
+                            <label class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">
+                                <span class="es-text inline">Régimen de vinculación con la sociedad panameña</span><span class="en-text inline">Linkage regime with the Panamanian company</span>
+                            </label>
+                            <select id="pm-regime" onchange="pmCalc()" class="cv-select w-full px-3 py-2.5 rounded-xl text-xs mt-1"></select>
+                        </div>
+                        <div id="pm-regime-note" class="rounded-xl border border-slate-800 bg-slate-950/60 p-3 text-[11px] text-slate-300 leading-relaxed"></div>
+                    </div>
+
+                    <!-- C. Fixed / variable split -->
+                    <div class="bg-navy-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-gold-400 flex items-center gap-2">
+                            <i class="fa-solid fa-percent"></i> <span class="es-text inline">C. Reparto fijo / variable — regla: 30%–40% fijo</span><span class="en-text inline">C. Fixed / variable split — rule: 30%–40% fixed</span>
+                        </h4>
+                        <div class="flex items-center gap-3">
+                            <input type="range" id="pm-fixed-pct" min="30" max="40" step="0.5" value="35" oninput="pmPctSync('range')" class="mx-slider flex-1">
+                            <div class="flex items-center gap-1 shrink-0">
+                                <input type="number" id="pm-fixed-pct-n" min="0" max="100" step="0.5" value="35" oninput="pmPctSync('num')" class="cf-input w-20 text-xs text-center">
+                                <span class="text-xs text-slate-300 font-bold">%</span>
+                            </div>
+                        </div>
+                        <div id="pm-split-out" class="grid grid-cols-2 gap-3"></div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">
+                                <span class="es-text inline">Composición del variable</span><span class="en-text inline">Variable composition</span>
+                            </label>
+                            <div class="flex items-center gap-2">
+                                <input type="range" id="pm-prod-pct" min="0" max="100" step="5" value="80" oninput="pmCalc()" class="mx-slider flex-1">
+                                <span id="pm-prod-label" class="text-[10px] text-slate-300 whitespace-nowrap font-mono"></span>
+                            </div>
+                            <input type="text" id="pm-other-desc" class="cf-input text-xs" value="Otros conceptos a definir más adelante (ej. incentivo por captación, bono anual por cumplimiento de SLA, evaluación por objetivos)">
+                        </div>
+                        <div id="pm-split-warn"></div>
+                    </div>
+
+                    <!-- D. Costs & compliance -->
+                    <div class="bg-navy-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-gold-400 flex items-center gap-2">
+                            <i class="fa-solid fa-file-invoice-dollar"></i> <span class="es-text inline">D. Costos, cargas sociales y cumplimiento</span><span class="en-text inline">D. Costs, social charges &amp; compliance</span>
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">
+                                    <span class="es-text inline">Riesgos profesionales % (1.05–5.67 según clase CIIU)</span><span class="en-text inline">Occupational hazards % (1.05–5.67 by CIIU class)</span>
+                                </label>
+                                <input type="number" id="pm-rp" min="0.42" max="7" step="0.01" value="1.05" oninput="pmCalc()" class="cf-input mt-1 text-xs">
+                            </div>
+                            <div>
+                                <label class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">
+                                    <span class="es-text inline">Fondo de insolvencia laboral patronal % (confirmar tasa vigente)</span><span class="en-text inline">Employer insolvency fund % (confirm current rate)</span>
+                                </label>
+                                <input type="number" id="pm-insol" min="0" max="5" step="0.1" value="1" oninput="pmCalc()" class="cf-input mt-1 text-xs">
+                            </div>
+                        </div>
+                        <div id="pm-cost-table"></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                    <!-- E. Validations + docs -->
+                    <div class="bg-navy-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-gold-400 flex items-center gap-2">
+                            <i class="fa-solid fa-list-check"></i> <span class="es-text inline">E. Validaciones y checklist de incorporación</span><span class="en-text inline">E. Validations &amp; onboarding checklist</span>
+                        </h4>
+                        <div id="pm-alerts" class="space-y-2"></div>
+                        <div id="pm-docs" class="grid grid-cols-1 sm:grid-cols-2 gap-1"></div>
+                    </div>
+                    <!-- F. Memo + records -->
+                    <div class="bg-navy-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-xl">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-gold-400 flex items-center gap-2">
+                            <i class="fa-solid fa-file-signature"></i> <span class="es-text inline">F. Memorando de contratación y registros</span><span class="en-text inline">F. Hiring memo &amp; records</span>
+                        </h4>
+                        <textarea id="pm-memo" rows="12" readonly class="cf-input font-mono text-[10px] leading-relaxed resize-y custom-scrollbar"></textarea>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="pmCopyMemo()" class="px-3 py-2 bg-slate-950 hover:bg-slate-900 text-slate-200 border border-slate-800 rounded-lg text-xs font-semibold transition">
+                                <i class="fa-solid fa-copy mr-1"></i> <span class="es-text inline">Copiar memorando</span><span class="en-text inline">Copy memo</span>
+                            </button>
+                            <button onclick="pmSaveRecord()" class="px-3 py-2 bg-gradient-to-r from-emerald-600 to-emerald-500 text-white rounded-lg text-xs font-bold uppercase tracking-wider transition shadow-lg shadow-emerald-500/20">
+                                <i class="fa-solid fa-file-circle-check mr-1"></i> <span class="es-text inline">Guardar y marcar Contratado</span><span class="en-text inline">Save & mark Hired</span>
+                            </button>
+                            <button onclick="pmExportRecords()" class="px-3 py-2 bg-slate-950 hover:bg-slate-900 text-slate-300 border border-slate-800 rounded-lg text-xs transition">
+                                <i class="fa-solid fa-download mr-1"></i> <span class="es-text inline">Exportar registros</span><span class="en-text inline">Export records</span>
+                            </button>
+                        </div>
+                        <div id="pm-records" class="space-y-2"></div>
+                    </div>
                 </div>
             </section>
         </section>
@@ -3066,6 +3253,9 @@
                         <select onchange="setCandidateStatus('${c.id}', this.value)" class="cv-select text-[10px] rounded-lg px-2 py-2 max-w-[120px]" title="${TL('Cambiar fase del proceso', 'Change process stage')}">
                             ${PIPELINE.map(p => `<option value="${p.key}" ${p.key === c.status ? 'selected' : ''}>${TL(p.es, p.en)}</option>`).join('')}
                         </select>
+                        <button onclick="openPanamaHiring('${c.id}')" title="${TL('Contratar según normativa de Panamá', 'Hire under Panama law')}" class="px-2.5 py-2 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs transition">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </button>
                         <button onclick="openReport('${c.id}')" title="${TL('Informe imprimible', 'Printable report')}" class="px-2.5 py-2 bg-slate-950 hover:bg-slate-900 text-slate-300 border border-slate-800 rounded-lg text-xs transition">
                             <i class="fa-solid fa-print"></i>
                         </button>
@@ -4593,7 +4783,7 @@
             }
             if (typeof candidatesOpen !== 'undefined' && candidatesOpen && typeof closeCandidatesView === 'function') closeCandidatesView();
             mxState.tab = tab || mxLoadJSON(MX_KEY_TAB, 'directory');
-            if (!['directory', 'simulator', 'diligence'].includes(mxState.tab)) mxState.tab = 'directory';
+            if (!['directory', 'simulator', 'diligence', 'panama'].includes(mxState.tab)) mxState.tab = 'directory';
             mxSaveJSON(MX_KEY_TAB, mxState.tab);
             ['portal-search-bar', 'roles-grid', 'empty-state'].forEach(id => {
                 const el = document.getElementById(id);
@@ -4627,7 +4817,7 @@
         function mxSwitchTab(tab) {
             mxState.tab = tab;
             mxSaveJSON(MX_KEY_TAB, tab);
-            ['directory', 'simulator', 'diligence'].forEach(t => {
+            ['directory', 'simulator', 'diligence', 'panama'].forEach(t => {
                 const panel = document.getElementById('mx-view-' + t);
                 const btn = document.getElementById('mx-tab-btn-' + t);
                 if (!panel || !btn) return;
@@ -4639,6 +4829,7 @@
                     (active ? 'bg-gold-500 text-slate-950 shadow-sm font-semibold' : 'text-slate-300 hover:text-white font-medium');
             });
             if (tab === 'simulator') mxUpdateSimulator();
+            if (tab === 'panama' && typeof pmRender === 'function') pmRender();
         }
 
         function mxRenderAll() {
@@ -5208,6 +5399,490 @@
 
         // Load persisted diligence progress
         mxLoadDD();
+
+        // =====================================================
+        // 9. PANAMA HIRING MODULE — View IV (Contratación Panamá)
+        // Código de Trabajo · Ley 48 de 1983 (XIII mes) · Ley 51 de 2005 + Ley 462 de 2025 (CSS)
+        // MITRADEL (permisos) · Ley 128 de 2021 (teletrabajo) · Arts. 704-705 C.Tributario
+        // =====================================================
+        const PM_KEY_RECORDS = 'takyma_pm_records_v1';
+
+        const PM_CONTRACTS = [
+            { key: 'indefinido', es: 'Tiempo indefinido', en: 'Indefinite term' },
+            { key: 'fijo',       es: 'Tiempo fijo', en: 'Fixed term' },
+            { key: 'obra',       es: 'Por obra o labor determinada', en: 'For a specific project/work' }
+        ];
+
+        const PM_REGIMES = {
+            resident: [
+                { key: 'codigo', es: 'Contrato sujeto a Código de Trabajo', en: 'Contract subject to the Labour Code' },
+                { key: 'fuera',  es: 'Fuera de Código — cargo de dirección/administración (Art. 6 CT)', en: 'Outside the Code — management/administration post (Art. 6 LC)' }
+            ],
+            foreign: [
+                { key: 'teletrabajo', es: 'Teletrabajo transfronterizo para la sociedad panameña (Ley 128 de 2021)', en: 'Cross-border telework for the Panamanian company (Law 128/2021)' },
+                { key: 'permiso',     es: 'Traslado a Panamá — contrato local + permiso de trabajo (MITRADEL)', en: 'Relocation to Panama — local contract + work permit (MITRADEL)' },
+                { key: 'consultor',   es: 'Consultor independiente — contrato civil/comercial (fuera de Código)', en: 'Independent consultant — civil/commercial contract (outside the Code)' },
+                { key: 'eor',         es: 'Vía Empleador de Registro local (EOR/PEO)', en: 'Via local Employer of Record (EOR/PEO)' }
+            ]
+        };
+
+        const PM_REGIME_NOTES = {
+            codigo: {
+                es: 'Relación plenamente sujeta al Código de Trabajo (Arts. 74-78). Jornada ordinaria diurna: 8 h/día · 48 h/semana. Beneficios obligatorios: décimo tercer mes (Ley 48 de 1983 — se paga el 15 de abril, el 15 de agosto y el 15 de diciembre), décimo cuarto mes para quien acredite más de 2 años de servicio continuo (se abona habitualmente antes del 15 de marzo), vacaciones de 30 días por cada 11 meses de trabajo (Art. 190), prima de antigüedad (Art. 245 — 1 semana de salario por cada año hasta 10 años; 2 semanas por año a partir del 11.º) y preaviso o su indemnización sustitutiva (Art. 212: 1 semana < 3 meses; 2 semanas de 3 a 6 meses; 1 mes de 6 meses a 1 año; 3 meses si supera 1 año). Afiliación obligatoria a la Caja de Seguro Social; el trabajador no puede renunciar a estos derechos (Art. 72).',
+                en: 'Fully subject to the Labour Code (Arts. 74-78). Ordinary daytime hours: 8 h/day · 48 h/week. Mandatory benefits: 13th month (Law 48/1983 — paid 15 Apr, 15 Aug, 15 Dec), 14th month for those with more than 2 years of continuous service (usually paid before 15 March), 30 days vacation per 11 months worked (Art. 190), seniority pay (Art. 245 — 1 week of salary per year up to 10 years; 2 weeks per year thereafter) and notice or substitute compensation (Art. 212: 1 week < 3 months; 2 weeks for 3-6 months; 1 month for 6-12 months; 3 months above 1 year). Mandatory Social Security enrolment; the worker cannot waive these rights (Art. 72).'
+            },
+            fuera: {
+                es: 'Los cargos de dirección, administración o representación del patrono (gerentes, directores, ejecutivos) pueden contratarse fuera del Código de Trabajo (Art. 6, ord. 2). La relación se regula por el contrato civil/comercial: sin cargas de CSS ni beneficios del Código (13.º mes, vacaciones legales, prima de antigüedad), que deben sustituirse con beneficios pactados por escrito (seguro médico privado, bonos, participación). Pactar contractualmente preaviso e indemnización; revisar la calificación del cargo con asesor laboral para evitar reclamos de re-clasificación.',
+                en: 'Management, administration or employer-representation posts (managers, directors, executives) may be hired outside the Labour Code (Art. 6, item 2). The relationship is governed by the civil/commercial contract: no CSS charges or Code benefits (13th month, statutory vacation, seniority pay), which must be replaced with written negotiated benefits (private health insurance, bonuses, profit share). Agree contractual notice and severance; review the role classification with labour counsel to avoid re-classification claims.'
+            },
+            teletrabajo: {
+                es: 'Teletrabajo transfronterizo para la sociedad panameña (Ley 128 de 8 de diciembre de 2021, que regula el teletrabajo). Si la prestación se ejecuta fuera de Panamá, la remuneración puede no constituir renta de fuente panameña por el principio de territorialidad (Arts. 704-705 del Código Tributario); sin afiliación a la CSS panameña salvo pacto, verificando convenios de seguridad social y obligaciones en el país de residencia del trabajador. El contrato debe pactar modalidad, horario, equipos, gastos y protección de datos.',
+                en: 'Cross-border telework for the Panamanian company (Law 128 of 8 December 2021, regulating telework). If the service is performed outside Panama, the pay may not be Panamanian-source income under the territoriality principle (Arts. 704-705 of the Tax Code); no Panamanian CSS enrolment unless agreed, checking social-security agreements and obligations in the worker\'s country of residence. The contract must agree modality, schedule, equipment, expenses and data protection.'
+            },
+            permiso: {
+                es: 'El extranjero que trabajará en Panamá requiere permiso de trabajo (MITRADEL) y estatus migratorio vigentes antes del inicio efectivo. El personal ordinario está sujeto al cupo del 10% de trabajadores extranjeros (Permiso Tipo 2, MITRADEL); existen categorías especiales para ejecutivos/directores según la actividad e inversión de la empresa. La sociedad debe acreditar la proporción de personal panameño y mantener el expediente migratorio actualizado. Trámites: MITRADEL y Servicio Nacional de Migración.',
+                en: 'A foreigner working in Panama needs a work permit (MITRADEL) and valid immigration status before the effective start. Ordinary staff are subject to the 10% foreign-workforce cap (Permit Type 2, MITRADEL); special categories exist for executives/directors depending on the company\'s activity and investment. The company must prove the Panamanian-staff ratio and keep the immigration file updated. Filings: MITRADEL and the National Immigration Service.'
+            },
+            consultor: {
+                es: 'Contrato civil/comercial de servicios (fuera del Código de Trabajo): sin cargas patronales ni beneficios del Código; el consultor factura honorarios y gestiona sus obligaciones fiscales. Riesgo principal: re-clasificación laboral si existe subordinación real (horario impuesto, dirección diaria, exclusividad) — redactar el contrato con autonomía real y evitar condiciones propias de un empleado. Retenciones sobre servicios de no residentes y deducibilidad: consultar con el asesor fiscal.',
+                en: 'Civil/commercial services contract (outside the Labour Code): no employer charges or Code benefits; the consultant invoices fees and manages their own tax obligations. Main risk: labour re-classification if real subordination exists (imposed schedule, daily direction, exclusivity) — draft the contract with genuine autonomy and avoid employee-like conditions. Withholdings on non-resident services and deductibility: check with tax counsel.'
+            },
+            eor: {
+                es: 'Contratación vía Empleador de Registro (EOR/PEO) local: la sociedad EOR emplea formalmente al candidato bajo el Código de Trabajo panameño (alta en CSS, planilla, beneficios) y factura a la sociedad panameña; acelera el cumplimiento sin abrir estructura de nómina propia. Aplican las mismas cargas del régimen sujeto a Código más la comisión del proveedor EOR (según contrato). El control operativo del día a día sigue en la sociedad usuaria.',
+                en: 'Hiring via a local Employer of Record (EOR/PEO): the EOR formally employs the candidate under the Panamanian Labour Code (CSS enrolment, payroll, benefits) and invoices the Panamanian company; it speeds up compliance without opening an in-house payroll. The same charges of the Code-subject regime apply plus the EOR provider\'s fee (per contract). Day-to-day operational control remains with the user company.'
+            }
+        };
+
+        const PM_DOCS = [
+            { key: 'contrato',   es: 'Contrato de trabajo firmado (2 ejemplares, uno para el trabajador)', en: 'Signed employment contract (2 copies, one for the worker)', always: true },
+            { key: 'ficha',      es: 'Ficha de datos del trabajador archivada (MITRADEL)', en: 'Worker data sheet filed (MITRADEL)', code: true },
+            { key: 'css',        es: 'Alta/afiliación en la Caja de Seguro Social y planilla (SIPE/PPE)', en: 'Social Security registration and payroll filing (SIPE/PPE)', code: true },
+            { key: 'riesgos',    es: 'Póliza de riesgos profesionales pagada por el patrono (CSS)', en: 'Occupational-hazards policy paid by the employer (CSS)', code: true },
+            { key: 'migra',      es: 'Permiso de trabajo vigente y estatus migratorio (copia en expediente)', en: 'Valid work permit and immigration status (copy on file)', foreign: true },
+            { key: 'docsId',     es: 'Cédula/pasaporte y documentos apostillados (títulos, certificaciones)', en: 'ID/passport and apostilled documents (degrees, certificates)', always: true },
+            { key: 'nda',        es: 'NDA, confidencialidad y cláusulas restrictivas firmadas', en: 'NDA, confidentiality & restrictive clauses signed', always: true },
+            { key: 'planvar',    es: 'Plan de variable aceptado por escrito (producción/KPIs y otros conceptos)', en: 'Variable plan accepted in writing (production/KPIs and other concepts)', always: true },
+            { key: 'reglamento', es: 'Reglamento interno de trabajo entregado (si aplica)', en: 'Internal work rules delivered (if applicable)', code: true },
+            { key: 'equipo',     es: 'Acta de entrega de equipo, accesos y correo corporativo', en: 'Equipment, access & corporate email handover record', always: true },
+            { key: 'beneficios', es: 'Calendario de 13.er mes, vacaciones y adelantos informado', en: '13th month, vacation schedule & advances communicated', code: true },
+            { key: 'compliance', es: 'Verificación de conflictos de interés / no competencia (Compliance)', en: 'Conflict-of-interest / non-compete check (Compliance)', always: true }
+        ];
+
+        let pmCandPre = null;
+        let pmDocState = new Set();
+
+        function pmUSD(v) {
+            const loc = (typeof currentLang !== 'undefined' && currentLang === 'en') ? 'en-US' : 'es-PA';
+            return new Intl.NumberFormat(loc, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(v || 0);
+        }
+        function pmPct(v, d) { return (v || 0).toFixed(d === undefined ? 2 : d) + '%'; }
+        function pmLoadRecords() { try { return JSON.parse(localStorage.getItem(PM_KEY_RECORDS) || '[]'); } catch (e) { return []; } }
+        function pmSaveRecords(list) { try { localStorage.setItem(PM_KEY_RECORDS, JSON.stringify(list)); } catch (e) { candToast('localStorage error: ' + e.message, false); } }
+        function pmUsesCodigo(regime) { return regime === 'codigo' || regime === 'permiso' || regime === 'eor'; }
+
+        function openPanamaHiring(candId) {
+            if (!document.body.classList.contains('staff-auth')) {
+                candToast(TL('Acceso staff requerido', 'Staff access required'), false);
+                return;
+            }
+            if (typeof candidatesOpen !== 'undefined' && candidatesOpen && typeof closeCandidatesView === 'function') closeCandidatesView();
+            pmCandPre = candId || null;
+            pmDocState = new Set();
+            openMatrixView('panama');
+            pmRender();
+        }
+
+        function pmIsForeign() { const el = document.getElementById('pm-res-no'); return !!(el && el.checked); }
+
+        function pmRender() {
+            // Candidates select (preserve current selection between renders)
+            const candSel = document.getElementById('pm-cand');
+            if (candSel) {
+                const list = loadCands();
+                const prevCand = candSel.value;
+                let html = '<option value="">' + TL('— Sin ficha: nombre manual —', '— No record: manual name —') + '</option>';
+                list.forEach(c => {
+                    const r = rolesData.find(x => x.id === c.roleId);
+                    html += '<option value="' + esc(c.id) + '">' + esc(c.id + ' · ' + c.name + (r ? ' · ' + r[currentLang].title : '')) + '</option>';
+                });
+                candSel.innerHTML = html;
+                if (pmCandPre && list.find(c => c.id === pmCandPre)) { candSel.value = pmCandPre; pmCandPre = null; }
+                else if (prevCand && list.find(c => c.id === prevCand)) candSel.value = prevCand;
+            }
+            // Roles select
+            const roleSel = document.getElementById('pm-role');
+            if (roleSel) {
+                const prevRole = roleSel.value;
+                let html = '';
+                rolesData.forEach(r => {
+                    html += '<option value="' + esc(r.id) + '">' + esc(r.id + ' · ' + r[currentLang].title + ' · ' + pmUSD(r.salary)) + '</option>';
+                });
+                roleSel.innerHTML = html;
+                if (prevRole && rolesData.find(r => r.id === prevRole)) roleSel.value = prevRole;
+            }
+            // Contract type select
+            const ctSel = document.getElementById('pm-contract');
+            if (ctSel) {
+                ctSel.innerHTML = PM_CONTRACTS.map(o => '<option value="' + o.key + '">' + esc(TL(o.es, o.en)) + '</option>').join('');
+                ctSel.value = 'indefinido';
+            }
+            pmRenderRegimes();
+            pmNameToggle();
+            pmApplyDefaults();
+            pmRenderDocs();
+            pmRenderRecords();
+            pmCalc();
+        }
+
+        function pmRenderRegimes() {
+            const sel = document.getElementById('pm-regime');
+            if (!sel) return;
+            const cur = sel.value;
+            const list = pmIsForeign() ? PM_REGIMES.foreign : PM_REGIMES.resident;
+            sel.innerHTML = list.map(o => '<option value="' + o.key + '">' + esc(TL(o.es, o.en)) + '</option>').join('');
+            if (list.find(o => o.key === cur)) sel.value = cur;
+        }
+
+        function pmNameToggle() {
+            const sel = document.getElementById('pm-cand');
+            const name = document.getElementById('pm-name');
+            if (sel && name) name.classList.toggle('hidden', !!sel.value);
+        }
+
+        function pmCandChanged() { pmNameToggle(); pmDocState = new Set(); pmApplyDefaults(true); pmRenderDocs(); pmCalc(); }
+        function pmRoleChanged() { pmApplyDefaults(false); pmCalc(); }
+
+        function pmApplyDefaults(syncRole) {
+            const roleSel = document.getElementById('pm-role');
+            const candSel = document.getElementById('pm-cand');
+            const cand = (candSel && candSel.value) ? loadCands().find(c => c.id === candSel.value) : null;
+            // When a candidate is picked, preselect their original vacancy (syncRole = candidate change)
+            if (syncRole && cand && cand.roleId && roleSel && rolesData.find(r => r.id === cand.roleId)) roleSel.value = cand.roleId;
+            const role = rolesData.find(r => r.id === (roleSel || {}).value);
+            // Offer amount: vacancy salary (candidate expectation shown as an alert if it differs)
+            if (role) document.getElementById('pm-total').value = role.salary;
+            document.getElementById('pm-start').value = todayISO();
+            // Auto-detect residency from the candidate's stated location
+            if (cand && cand.location) {
+                const isPa = /panam/i.test(cand.location);
+                const y = document.getElementById('pm-res-yes'), n = document.getElementById('pm-res-no');
+                if (y && n) { y.checked = isPa; n.checked = !isPa; }
+            }
+            pmRenderRegimes();
+        }
+
+        function pmResChanged() {
+            const wrap = document.getElementById('pm-country-wrap');
+            if (wrap) wrap.classList.toggle('hidden', !pmIsForeign());
+            pmRenderRegimes();
+            pmRenderDocs();
+            pmCalc();
+        }
+
+        function pmPctSync(src) {
+            const r = document.getElementById('pm-fixed-pct');
+            const n = document.getElementById('pm-fixed-pct-n');
+            if (src === 'range' && n) n.value = r.value;
+            if (src === 'num' && r) r.value = Math.min(40, Math.max(30, Math.min(100, Math.max(0, parseFloat(n.value) || 0))));
+            pmCalc();
+        }
+
+        function pmCalcData() {
+            const total = Math.max(0, parseFloat(document.getElementById('pm-total').value) || 0);
+            let pct = parseFloat(document.getElementById('pm-fixed-pct-n').value) || 0;
+            const prodPct = Math.max(0, Math.min(100, parseFloat(document.getElementById('pm-prod-pct').value) || 0));
+            const rp = Math.max(0, parseFloat(document.getElementById('pm-rp').value) || 0);
+            const insol = Math.max(0, parseFloat(document.getElementById('pm-insol').value) || 0);
+            const candSel = document.getElementById('pm-cand');
+            const role = rolesData.find(r => r.id === (document.getElementById('pm-role') || {}).value);
+            const cand = (candSel && candSel.value) ? loadCands().find(c => c.id === candSel.value) : null;
+            const regime = (document.getElementById('pm-regime') || {}).value || 'codigo';
+            const contract = (document.getElementById('pm-contract') || {}).value || 'indefinido';
+            const foreign = pmIsForeign();
+            const pctInRule = pct >= 30 && pct <= 40;
+            const effPct = pctInRule ? pct : Math.min(40, Math.max(30, pct));
+            const fixedAnnual = total * effPct / 100;
+            const varAnnual = total - fixedAnnual;
+            const prodAnnual = varAnnual * prodPct / 100;
+            const otherAnnual = varAnnual - prodAnnual;
+            // Panama statutory rates (indicative)
+            const cargas = 0.1325 + 0.015 + rp / 100 + insol / 100;             // CSS + IEC + RP + insolvency fund
+            const prov = 1 / 12 + 1 / 11 + (7 / 360);                            // XIII + vacation + seniority accruals
+            const costFixedMonthly = (fixedAnnual / 12) * (1 + cargas + prov);
+            const costFixedAnnual = costFixedMonthly * 12;
+            const costTotalAnnual = costFixedAnnual + varAnnual;
+            const netFixedMonthly = (fixedAnnual / 12) * (1 - 0.0975 - 0.0125);   // CSS 9.75% + IEC 1.25%
+            return {
+                total, pct, pctInRule, effPct, prodPct, rp, insol, role, cand, candId: cand ? cand.id : null,
+                name: (cand && cand.name) || (document.getElementById('pm-name') || {}).value || '',
+                foreign, regime, contract, usesCodigo: pmUsesCodigo(regime),
+                fixedAnnual, varAnnual, fixedMonthly: fixedAnnual / 12, varMonthly: varAnnual / 12,
+                prodAnnual, otherAnnual, cargas, prov, costFixedMonthly, costFixedAnnual, costTotalAnnual, netFixedMonthly,
+                start: (document.getElementById('pm-start') || {}).value || todayISO(),
+                country: (document.getElementById('pm-country') || {}).value || '',
+                otherDesc: (document.getElementById('pm-other-desc') || {}).value || ''
+            };
+        }
+
+        function pmBox(label, value, cls) {
+            return '<div class="bg-slate-950/60 border border-slate-800 rounded-xl px-3 py-2">' +
+                '<div class="text-[9px] uppercase tracking-wider text-slate-500">' + label + '</div>' +
+                '<div class="text-sm font-bold font-mono ' + (cls || 'text-white') + '">' + value + '</div></div>';
+        }
+
+        function pmCalc() {
+            const d = pmCalcData();
+            // Split outputs
+            const out = document.getElementById('pm-split-out');
+            if (out) {
+                out.innerHTML =
+                    pmBox(TL('Fijo anual', 'Fixed annual'), pmUSD(d.fixedAnnual), 'text-emerald-300') +
+                    pmBox(TL('Fijo mensual', 'Fixed monthly'), pmUSD(d.fixedMonthly), 'text-emerald-300') +
+                    pmBox(TL('Variable anual', 'Variable annual'), pmUSD(d.varAnnual), 'text-gold-300') +
+                    pmBox(TL('Variable mensual', 'Variable monthly'), pmUSD(d.varMonthly), 'text-gold-300');
+            }
+            const prodLabel = document.getElementById('pm-prod-label');
+            if (prodLabel) prodLabel.innerText = TL('Producción/KPIs', 'Production/KPIs') + ' ' + pmPct(d.prodPct, 0) + ' · ' + TL('Otros', 'Other') + ' ' + pmPct(100 - d.prodPct, 0);
+            // Split warning
+            const warn = document.getElementById('pm-split-warn');
+            if (warn) {
+                warn.innerHTML = d.pctInRule
+                    ? '<div class="text-[11px] flex items-center gap-1.5 rounded-lg px-2 py-1.5 border text-emerald-300 bg-emerald-500/5 border-emerald-500/30"><i class="fa-solid fa-circle-check"></i> ' + esc(TL('Cumple la regla social: fijo entre 30% y 40% del importe de la oferta.', 'Meets the company rule: fixed between 30% and 40% of the offer amount.')) + '</div>'
+                    : '<div class="text-[11px] flex items-center gap-1.5 rounded-lg px-2 py-1.5 border text-rose-300 bg-rose-500/5 border-rose-500/30"><i class="fa-solid fa-triangle-exclamation"></i> ' + esc(TL('El fijo (' + pmPct(d.pct, 1) + ') está fuera de la regla social 30%–40%; los cálculos usan ' + pmPct(d.effPct, 1) + '. Ajuste el porcentaje.', 'Fixed (' + pmPct(d.pct, 1) + ') is outside the 30%–40% company rule; calculations use ' + pmPct(d.effPct, 1) + '. Adjust the percentage.')) + '</div>';
+            }
+            // Regime note
+            const note = document.getElementById('pm-regime-note');
+            if (note) {
+                const n = PM_REGIME_NOTES[d.regime] || PM_REGIME_NOTES.codigo;
+                note.innerHTML = '<i class="fa-solid fa-scale-balanced text-gold-500 mr-1"></i>' + esc(TL(n.es, n.en));
+            }
+            pmRenderCosts(d);
+            pmRenderAlerts(d);
+            const memo = document.getElementById('pm-memo');
+            if (memo) memo.value = pmMemoText(d);
+        }
+
+        function pmRenderCosts(d) {
+            const el = document.getElementById('pm-cost-table');
+            if (!el) return;
+            let html = '';
+            if (d.usesCodigo) {
+                const fx = d.fixedMonthly;
+                const cargasRows = [
+                    ['CSS patrono', 13.25], ['Seguro Educativo (IEC) patrono', 1.5], ['Riesgos profesionales', d.rp], ['Fondo insolvencia laboral patronal', d.insol]
+                ];
+                const provRows = [
+                    [TL('Décimo tercer mes', '13th month'), 8.333], [TL('Vacaciones (30 d / 11 m)', 'Vacation (30 d / 11 m)'), 9.091], [TL('Prima de antigüedad (<10 años)', 'Seniority pay (<10 yrs)'), 1.944]
+                ];
+                const row = (label, pct, amt, sub) =>
+                    '<tr class="border-b border-slate-800/60"><td class="py-1.5 text-slate-300' + (sub ? ' pl-4 text-[10px] text-slate-400' : '') + '">' + label + '</td>' +
+                    '<td class="py-1.5 text-right font-mono text-slate-400">' + (pct === null ? '' : pmPct(pct)) + '</td>' +
+                    '<td class="py-1.5 text-right font-mono text-slate-200">' + amt + '</td></tr>';
+                html += '<table class="w-full text-[11px] mt-1"><thead><tr class="text-[9px] uppercase tracking-wider text-slate-500 border-b border-slate-800">' +
+                    '<th class="text-left py-1.5">' + esc(TL('Concepto (mensual)', 'Item (monthly)')) + '</th><th class="text-right py-1.5">%</th><th class="text-right py-1.5">' + esc(TL('USD/mes', 'USD/mo')) + '</th></tr></thead><tbody>';
+                html += row(TL('Salario fijo base', 'Base fixed salary'), null, pmUSD(fx), false);
+                html += row(TL('Cargas patronales', 'Employer charges'), d.cargas * 100, pmUSD(fx * d.cargas), false);
+                cargasRows.forEach(c => { html += row(esc(c[0]), c[1], pmUSD(fx * c[1] / 100), true); });
+                html += row(TL('Provisiones (beneficios legales)', 'Provisions (statutory benefits)'), d.prov * 100, pmUSD(fx * d.prov), false);
+                provRows.forEach(c => { html += row(esc(c[0]), c[1], pmUSD(fx * c[1] / 100), true); });
+                html += row(TL('Coste patronal mensual (fijo)', 'Monthly employer cost (fixed)'), null, pmUSD(d.costFixedMonthly), false);
+                html += '</tbody></table>';
+                html += '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3">' +
+                    pmBox(TL('Coste patronal anual (fijo)', 'Annual employer cost (fixed)'), pmUSD(d.costFixedAnnual), 'text-white') +
+                    pmBox(TL('Variable objetivo anual', 'Annual target variable'), pmUSD(d.varAnnual), 'text-gold-300') +
+                    pmBox(TL('Coste total anual estimado', 'Estimated annual total cost'), pmUSD(d.costTotalAnnual), 'text-gold-300') +
+                    '</div>';
+                html += '<div class="text-[10px] text-slate-400 leading-relaxed mt-3 rounded-xl border border-slate-800 bg-slate-950/60 p-3">' +
+                    '<i class="fa-solid fa-circle-info text-gold-500 mr-1"></i> ' +
+                    esc(TL('Descuentos al trabajador: CSS 9.75% + Seguro Educativo 1.25% = 11% → neto fijo mensual aprox. ',
+                        'Employee deductions: CSS 9.75% + Education tax 1.25% = 11% → approx. fixed monthly net ')) +
+                    '<strong class="text-emerald-300 font-mono">' + pmUSD(d.netFixedMonthly) + '</strong>. ' +
+                    esc(TL('CSS patrono 13.25% desde la cuota de abril de 2025, con subidas programadas a 14.25% (mar-2027) y 15.25% (mar-2029) — Ley 51 de 2005 y Ley 462 de 2025. Riesgos profesionales 1.05%–5.67% según clase CIIU. El variable se liquida al devengarse. Cifras orientativas: confirmar con gestor de planilla.',
+                        'Employer CSS 13.25% since the April 2025 levy, with scheduled increases to 14.25% (Mar-2027) and 15.25% (Mar-2029) — Law 51/2005 and Law 462/2025. Occupational hazards 1.05%–5.67% by CIIU class. The variable is settled as it is earned. Indicative figures: confirm with your payroll provider.')) +
+                    '</div>';
+            } else {
+                html += '<div class="text-[11px] text-slate-300 leading-relaxed rounded-xl border border-slate-800 bg-slate-950/60 p-3 space-y-2">' +
+                    '<div><i class="fa-solid fa-circle-info text-gold-500 mr-1"></i>' +
+                    esc(TL(' Sin cargas de Caja de Seguro Social obligatorias para este régimen. ',
+                        ' No mandatory Social Security charges for this regime. ')) +
+                    esc(d.regime === 'fuera'
+                        ? TL('Presupuestar por escrito los beneficios sustitutivos pactados (seguro médico, bonos, participación) y las condiciones de salida.', 'Budget the agreed substitute benefits in writing (health insurance, bonuses, profit share) and exit terms.')
+                        : d.regime === 'consultor'
+                            ? TL('Honorarios facturados por el consultor; revisar retenciones y deducibilidad con el asesor fiscal, y mantener autonomía real para evitar re-clasificación.', 'Fees invoiced by the consultant; review withholdings and deductibility with tax counsel, and keep genuine autonomy to avoid re-classification.')
+                            : d.regime === 'teletrabajo'
+                                ? TL('Verificar el tratamiento fiscal por territorialidad (Arts. 704-705 C.Tributario) y la cobertura de seguridad social en el país de residencia.', 'Check the tax treatment under territoriality (Arts. 704-705 Tax Code) and social-security coverage in the country of residence.')
+                                : TL('Sumar la comisión del proveedor EOR al coste; el empleado se beneficia de las mismas cargas del régimen sujeto a Código.', 'Add the EOR provider fee to the cost; the employee receives the same charges/benefits of the Code-subject regime.')) +
+                    '</div></div>';
+                html += '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3">' +
+                    pmBox(TL('Fijo anual', 'Fixed annual'), pmUSD(d.fixedAnnual), 'text-emerald-300') +
+                    pmBox(TL('Variable objetivo anual', 'Annual target variable'), pmUSD(d.varAnnual), 'text-gold-300') +
+                    pmBox(TL('Importe total oferta', 'Total offer amount'), pmUSD(d.total), 'text-white') +
+                    '</div>';
+            }
+            el.innerHTML = html;
+        }
+
+        function pmRenderAlerts(d) {
+            const el = document.getElementById('pm-alerts');
+            if (!el) return;
+            const alerts = [];
+            if (!d.total || d.total <= 0) alerts.push({ lvl: 'danger', icon: 'fa-triangle-exclamation', t: TL('Indique el importe anual total de la oferta.', 'Enter the total annual offer amount.') });
+            if (!d.cand && !(d.name || '').trim()) alerts.push({ lvl: 'danger', icon: 'fa-user-slash', t: TL('Seleccione una ficha de candidato o escriba el nombre manual.', 'Select a candidate record or type the name manually.') });
+            if (!d.pctInRule) alerts.push({ lvl: 'danger', icon: 'fa-percent', t: TL('Regla social 30%–40% fijo incumplida (fijo ' + pmPct(d.pct, 1) + ').', '30%–40% fixed company rule not met (fixed ' + pmPct(d.pct, 1) + ').') });
+            if (d.cand) {
+                const exp = (d.cand.expectFixed || 0) + (parseFloat(d.cand.expectVar) || 0);
+                if (exp > d.total) alerts.push({ lvl: 'warn', icon: 'fa-sack-dollar', t: TL('La expectativa del candidato (' + pmUSD(exp) + ') supera el importe de la oferta (' + pmUSD(d.total) + ').', 'Candidate expectation (' + pmUSD(exp) + ') exceeds the offer amount (' + pmUSD(d.total) + ').') });
+            }
+            if (d.foreign && d.regime === 'permiso') alerts.push({ lvl: 'warn', icon: 'fa-passport', t: TL('El permiso de trabajo (MITRADEL, Tipo 2 dentro del cupo del 10%) y el estatus migratorio deben estar vigentes antes del inicio efectivo.', 'The work permit (MITRADEL, Type 2 within the 10% cap) and immigration status must be valid before the effective start.') });
+            if (d.foreign && d.regime === 'consultor') alerts.push({ lvl: 'warn', icon: 'fa-id-card', t: TL('Riesgo de re-clasificación laboral si hay subordinación real: redactar el contrato con autonomía genuina.', 'Labour re-classification risk if real subordination exists: draft the contract with genuine autonomy.') });
+            if (d.foreign && d.regime === 'teletrabajo') alerts.push({ lvl: 'warn', icon: 'fa-globe', t: TL('Confirmar tratamiento fiscal (territorialidad) y cobertura de seguridad social en el país de residencia.', 'Confirm the tax treatment (territoriality) and social-security coverage in the country of residence.') });
+            if (!d.foreign && d.regime === 'fuera') alerts.push({ lvl: 'warn', icon: 'fa-user-tie', t: TL('Verificar que el cargo califica como dirección/administración (Art. 6 CT) antes de contratar fuera de Código.', 'Verify the role qualifies as management/administration (Art. 6 LC) before hiring outside the Code.') });
+            el.innerHTML = alerts.length ? alerts.map(a =>
+                '<div class="text-[11px] flex items-start gap-1.5 rounded-lg px-2.5 py-1.5 border ' +
+                (a.lvl === 'danger' ? 'text-rose-300 bg-rose-500/5 border-rose-500/30' : 'text-amber-300 bg-amber-500/5 border-amber-500/30') +
+                '"><i class="fa-solid ' + a.icon + ' mt-0.5 shrink-0"></i><span>' + esc(a.t) + '</span></div>').join('')
+                : '<div class="text-[11px] flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 border text-emerald-300 bg-emerald-500/5 border-emerald-500/30"><i class="fa-solid fa-circle-check"></i> ' + esc(TL('Sin incidencias: caso listo para generar memorando y contrato.', 'No issues: case ready for memo and contract generation.')) + '</div>';
+        }
+
+        function pmRenderDocs() {
+            const el = document.getElementById('pm-docs');
+            if (!el) return;
+            const foreign = pmIsForeign();
+            const d = pmCalcData();
+            const vis = PM_DOCS.filter(o => o.always || (o.code && d.usesCodigo) || (o.foreign && foreign));
+            el.innerHTML = vis.map(o =>
+                '<label class="doc-row cursor-pointer bg-slate-950/40 border border-slate-800 rounded-lg">' +
+                '<input type="checkbox" class="cf-check mt-0.5" ' + (pmDocState.has(o.key) ? 'checked' : '') + ' onchange="pmDocToggle(\'' + o.key + '\', this.checked)">' +
+                '<span class="text-[11px] text-slate-300 leading-snug flex-1">' + esc(TL(o.es, o.en)) +
+                (o.foreign && foreign ? ' <span class="text-[8px] px-1 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30 align-middle">' + esc(TL('MIGRACIÓN', 'MIGRATION')) + '</span>' : '') +
+                '</span></label>').join('');
+        }
+
+        function pmDocToggle(key, on) { if (on) pmDocState.add(key); else pmDocState.delete(key); pmCalc(); }
+
+        function pmMemoText(d) {
+            const L = TL;
+            const roleTitle = d.role ? d.role[currentLang].title : '—';
+            const st = PIPELINE.find(p => p.key === 'contratado') || {};
+            const docs = PM_DOCS.filter(o => o.always || (o.code && d.usesCodigo) || (o.foreign && d.foreign));
+            const done = docs.filter(o => pmDocState.has(o.key));
+            const lines = [];
+            lines.push(L('MEMORANDO DE CONTRATACIÓN — TAKYMA INVESTMENT PIONEER (ECORESORT LA PORCADA)', 'HIRING MEMO — TAKYMA INVESTMENT PIONEER (ECORESORT LA PORCADA)'));
+            lines.push(L('CONFIDENCIAL · RRHH / Comité / Compliance · Fecha: ', 'CONFIDENTIAL · HR / Board / Compliance · Date: ') + todayISO() + L(' · Inicio: ', ' · Start: ') + d.start);
+            lines.push('');
+            lines.push('1. ' + L('CASO', 'CASE'));
+            lines.push('- ' + L('Candidato: ', 'Candidate: ') + (d.cand ? d.cand.id + ' · ' : '') + (d.name || '—') + (d.cand && d.cand.location ? ' (' + d.cand.location + ')' : ''));
+            lines.push('- ' + L('Vacante/oferta: ', 'Vacancy/offer: ') + (d.role ? d.role.id + ' · ' + roleTitle : '—'));
+            lines.push('- ' + L('Importe anual total de la oferta: ', 'Total annual offer amount: ') + pmUSD(d.total));
+            lines.push('- ' + L('Modalidad contractual: ', 'Contract type: ') + (PM_CONTRACTS.find(c => c.key === d.contract) ? TL((PM_CONTRACTS.find(c => c.key === d.contract)).es, (PM_CONTRACTS.find(c => c.key === d.contract)).en) : d.contract));
+            lines.push('');
+            lines.push('2. ' + L('RESIDENCIA Y VINCULACIÓN', 'RESIDENCY & LINKAGE'));
+            lines.push('- ' + (d.foreign
+                ? L('No reside en Panamá', 'Does not reside in Panama') + (d.country ? ' (' + d.country + ')' : '') + ' · '
+                : L('Reside en Panamá', 'Resides in Panama') + ' · '));
+            const reg = (PM_REGIMES[d.foreign ? 'foreign' : 'resident'] || []).find(o => o.key === d.regime);
+            lines.push('- ' + (reg ? TL(reg.es, reg.en) : d.regime));
+            const nt = PM_REGIME_NOTES[d.regime];
+            if (nt) lines.push('- ' + L('Marco legal: ', 'Legal framework: ') + TL(nt.es, nt.en));
+            lines.push('');
+            lines.push('3. ' + L('REPARTO SALARIAL (regla social: fijo 30%–40% de la oferta)', 'PAY SPLIT (company rule: fixed 30%–40% of the offer)'));
+            lines.push('- ' + L('Fijo: ', 'Fixed: ') + pmPct(d.effPct, 1) + ' → ' + pmUSD(d.fixedAnnual) + L('/año', '/yr') + ' (' + pmUSD(d.fixedMonthly) + L('/mes', '/mo') + ')');
+            lines.push('- ' + L('Variable: ', 'Variable: ') + pmPct(100 - d.effPct, 1) + ' → ' + pmUSD(d.varAnnual) + L('/año', '/yr') + ' (' + pmUSD(d.varMonthly) + L('/mes', '/mo') + ')');
+            lines.push('  · ' + L('Producción/KPIs (', 'Production/KPIs (') + pmPct(d.prodPct, 0) + L(' del variable): ', ' of variable): ') + pmUSD(d.prodAnnual));
+            lines.push('  · ' + L('Otros conceptos (', 'Other concepts (') + pmPct(100 - d.prodPct, 0) + L(' del variable): ', ' of variable): ') + pmUSD(d.otherAnnual) + ' — "' + d.otherDesc + '"');
+            if (d.usesCodigo) {
+                lines.push('');
+                lines.push('4. ' + L('COSTO EMPLEADOR (estimación)', 'EMPLOYER COST (estimate)'));
+                lines.push('- ' + L('Cargas patronales: ', 'Employer charges: ') + pmPct(d.cargas * 100) + L(' (CSS 13.25% · IEC 1.50% · riesgos prof. ', ' (CSS 13.25% · IEC 1.50% · occupational hazards ') + pmPct(d.rp) + ' · ' + L('fondo insolvencia ', 'insolvency fund ') + pmPct(d.insol) + ')');
+                lines.push('- ' + L('Provisiones legales: ', 'Statutory provisions: ') + pmPct(d.prov * 100) + L(' (XIII mes 8.33% · vacaciones 9.09% · prima de antigüedad 1.94%)', ' (13th month 8.33% · vacation 9.09% · seniority pay 1.94%)'));
+                lines.push('- ' + L('Coste patronal anual (fijo): ', 'Annual employer cost (fixed): ') + pmUSD(d.costFixedAnnual) + L(' · coste total anual estimado (fijo + variable objetivo): ', ' · estimated annual total cost (fixed + target variable): ') + pmUSD(d.costTotalAnnual));
+                lines.push('- ' + L('Descuentos al trabajador: CSS 9.75% + IEC 1.25% = 11% → neto fijo mensual aprox. ', 'Employee deductions: CSS 9.75% + IEC 1.25% = 11% → approx. fixed monthly net ') + pmUSD(d.netFixedMonthly));
+            }
+            lines.push('');
+            lines.push('5. ' + L('CHECKLIST DE INCORPORACIÓN (', 'ONBOARDING CHECKLIST (') + done.length + '/' + docs.length + ')');
+            docs.forEach(o => { lines.push('  [' + (pmDocState.has(o.key) ? 'x' : ' ') + '] ' + TL(o.es, o.en)); });
+            lines.push('');
+            lines.push(L('AVISO: Estimaciones orientativas conforme al Código de Trabajo de Panamá, Ley 48 de 1983 (XIII mes), Ley 51 de 2005 y Ley 462 de 2025 (CSS), MITRADEL (permisos de trabajo), Ley 128 de 2021 (teletrabajo) y Arts. 704-705 del Código Tributario. No constituye asesoría legal ni fiscal; validar con asesor laboral/fiscal antes de firmar. Datos RGPD: uso interno.',
+                'NOTE: Indicative estimates under Panama\'s Labour Code, Law 48/1983 (13th month), Laws 51/2005 and 462/2025 (CSS), MITRADEL (work permits), Law 128/2021 (telework) and Arts. 704-705 of the Tax Code. Not legal or tax advice; validate with counsel before signing. GDPR: internal use only.'));
+            return lines.join('\n');
+        }
+
+        function pmCopyMemo() {
+            const ta = document.getElementById('pm-memo');
+            if (!ta) return;
+            ta.removeAttribute('readonly');
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).catch(() => {});
+            ta.setAttribute('readonly', '');
+            candToast(TL('Memorando copiado al portapapeles', 'Memo copied to clipboard'));
+        }
+
+        function pmSaveRecord() {
+            const d = pmCalcData();
+            if (!d.total || d.total <= 0) { candToast(TL('Indique el importe de la oferta antes de guardar', 'Enter the offer amount before saving'), false); return; }
+            if (!d.cand && !(d.name || '').trim()) { candToast(TL('Seleccione candidato o escriba el nombre', 'Select a candidate or type the name'), false); return; }
+            const recs = pmLoadRecords();
+            const rec = {
+                id: 'PM-' + String(recs.length + 1).padStart(3, '0'),
+                date: todayISO(),
+                candId: d.candId, name: d.name || (d.cand ? d.cand.name : ''),
+                roleId: d.role ? d.role.id : null, roleTitle: d.role ? d.role[currentLang].title : '',
+                total: d.total, fixedPct: d.effPct, fixedAnnual: d.fixedAnnual, varAnnual: d.varAnnual,
+                prodPct: d.prodPct, otherDesc: d.otherDesc,
+                foreign: d.foreign, country: d.country, regime: d.regime, contract: d.contract,
+                usesCodigo: d.usesCodigo, costTotalAnnual: d.usesCodigo ? d.costTotalAnnual : null,
+                start: d.start, docs: Array.from(pmDocState), memo: pmMemoText(d)
+            };
+            recs.push(rec);
+            pmSaveRecords(recs);
+            if (d.candId && typeof setCandidateStatus === 'function') {
+                const cc = loadCands().find(c => c.id === d.candId);
+                if (cc && cc.status !== 'contratado') setCandidateStatus(d.candId, 'contratado');
+            }
+            candToast(TL('Registro de contratación guardado · ', 'Hiring record saved · ') + rec.id);
+            pmRenderRecords();
+        }
+
+        function pmExportRecords() {
+            const data = JSON.stringify(pmLoadRecords(), null, 2);
+            const blob = new Blob([data], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'contrataciones-panama-' + todayISO() + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            candToast(TL('Registros exportados (JSON)', 'Records exported (JSON)'));
+        }
+
+        function pmRenderRecords() {
+            const el = document.getElementById('pm-records');
+            if (!el) return;
+            const recs = pmLoadRecords();
+            if (!recs.length) {
+                el.innerHTML = '<div class="text-[11px] text-slate-500">' + esc(TL('Aún no hay registros de contratación guardados.', 'No hiring records saved yet.')) + '</div>';
+                return;
+            }
+            el.innerHTML = recs.slice().reverse().map(r =>
+                '<div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/60 px-3 py-2">' +
+                '<div class="min-w-0"><div class="text-[11px] font-semibold text-slate-200 truncate">' + esc(r.id + ' · ' + r.name + ' · ' + (r.roleTitle || '')) + '</div>' +
+                '<div class="text-[9px] text-slate-500">' + esc(r.date + ' · ' + TL('Fijo', 'Fixed') + ' ' + pmPct(r.fixedPct, 1) + ' · ' + pmUSD(r.fixedAnnual) + ' + ' + pmUSD(r.varAnnual) + ' ' + TL('variable', 'variable') + ' · ' + r.regime) + '</div></div>' +
+                '<i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i></div>').join('');
+        }
+
+        window.openPanamaHiring = openPanamaHiring;
+        window.pmCalc = pmCalc;
+        window.pmCandChanged = pmCandChanged;
+        window.pmRoleChanged = pmRoleChanged;
+        window.pmResChanged = pmResChanged;
+        window.pmPctSync = pmPctSync;
+        window.pmDocToggle = pmDocToggle;
+        window.pmCopyMemo = pmCopyMemo;
+        window.pmSaveRecord = pmSaveRecord;
+        window.pmExportRecords = pmExportRecords;
+
+        // Panama hiring module loaded
     </script>
     <script>
         window.TATIANA_BOT_CONFIG = {
